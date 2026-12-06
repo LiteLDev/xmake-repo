@@ -22,4 +22,5 @@ package("prelink")
         -- so we have to handle bin folder manually
         os.cp("*", package:installdir("bin"))
         package:addenv("PATH", "bin")
+        os.addenv("PATH", package:installdir("bin"))
     end)
