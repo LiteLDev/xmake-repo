@@ -73,5 +73,11 @@ package("bedrockdata")
 
     on_install(function (package)
         os.cp("*", package:installdir("bin"))
+        local path = package:getenv("PATH")
+        for _, v in pairs(path) do
+            if v == package:installdir("bin") then
+                return
+            end
+        end
         package:addenv("PATH", "bin")
     end)
