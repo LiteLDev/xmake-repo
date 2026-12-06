@@ -17,10 +17,13 @@ package("prelink")
        add_versions("v0.8.8", "046811a5d1f8bdd0c1e74afdd3e0a2d778df03568c06c835424b2c821896e39c")
     end
 
+    on_load(function (package)
+        package:addenv("PATH", "bin")
+    end)
+
     on_install(function (package)
         -- xmake will move the first outer folder if only one exists
         -- so we have to handle bin folder manually
         os.cp("*", package:installdir("bin"))
         package:addenv("PATH", "bin")
-        os.addenv("PATH", package:installdir("bin"))
     end)

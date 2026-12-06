@@ -71,8 +71,11 @@ package("bedrockdata")
         end
     end)
 
+    on_load(function (package)
+        package:addenv("PATH", "bin")
+    end)
+
     on_install(function (package)
         os.cp("*", package:installdir("bin"))
         package:addenv("PATH", "bin")
-        os.addenv("PATH", package:installdir("bin"))
     end)
