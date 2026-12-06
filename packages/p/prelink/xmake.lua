@@ -1,4 +1,5 @@
 package("prelink")
+    set_kind("binary")
 
     if is_plat("windows") and is_arch("x64") then
        set_urls("https://github.com/LiteLDev/prelink-release/releases/download/$(version)/prelink-$(version)-windows-x64.zip")
@@ -21,11 +22,4 @@ package("prelink")
         -- xmake will move the first outer folder if only one exists
         -- so we have to handle bin folder manually
         os.cp("*", package:installdir("bin"))
-        local path = package:getenv("PATH")
-        for _, v in pairs(path) do
-            if v == package:installdir("bin") then
-                return
-            end
-        end
-        package:addenv("PATH", "bin")
     end)

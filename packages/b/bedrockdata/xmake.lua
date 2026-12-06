@@ -1,4 +1,5 @@
 package("bedrockdata")
+    set_kind("binary")
 
     if is_plat("windows") and is_arch("x64") then
         add_urls("https://github.com/LiteLDev/bedrock-runtime-data/releases/download/$(version)/bedrock-runtime-data-$(version)-windows-x64.zip", {alias = "new"})
@@ -73,11 +74,4 @@ package("bedrockdata")
 
     on_install(function (package)
         os.cp("*", package:installdir("bin"))
-        local path = package:getenv("PATH")
-        for _, v in pairs(path) do
-            if v == package:installdir("bin") then
-                return
-            end
-        end
-        package:addenv("PATH", "bin")
     end)
