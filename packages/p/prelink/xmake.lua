@@ -16,6 +16,7 @@ package("prelink")
        add_versions("v0.8.6", "56c01d9e50bcdfb74ffc27550b45644fa18c564f6dc816f2fceafb17e87ab71b")
        add_versions("v0.8.7", "edae05f8bef1fa9c83cfb748c6ce0b734a635dcf8d9dd6ed6336d2207600d73b")
        add_versions("v0.8.8", "046811a5d1f8bdd0c1e74afdd3e0a2d778df03568c06c835424b2c821896e39c")
+       add_versions("v0.8.9", "48f3c39a054fc1c57adbafc1f8f24da785cd3e8272a2ff4003dc164893de3fc5")
     end
 
     on_install(function (package)
