@@ -32,5 +32,5 @@ package("leveldb-mojang")
                 options.create_if_missing = true;
                 leveldb::Status status = leveldb::DB::Open(options, "./test", &db);
             }
-        ]]}, {configs = {languages = package:is_plat("windows") and "c++14" or "c++11"}, includes = "leveldb-mojang/db.h"}))
+        ]]}, {configs = {languages = package:is_plat("windows") and "c++14" or "c++11"}, includes = "leveldb/db.h"}))
     end)
