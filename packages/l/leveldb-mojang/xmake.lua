@@ -1,14 +1,11 @@
 package("leveldb-mojang")
-    set_homepage("https://github.com/Mojang/leveldb")
+    set_homepage("https://github.com/LiteLDev/leveldb-mojang")
     set_description("LevelDB is a fast key-value storage library written at Google that provides an ordered mapping from string keys to string values.")
     set_license("BSD-3-Clause")
 
-    add_urls("https://github.com/Mojang/leveldb.git", {submodules = false})
+    add_urls("https://github.com/LiteLDev/leveldb-mojang.git", {submodules = false})
 
-    add_versions("25.5.6", "3791effb6692e0c83da782210aa336a3dd436f30")
-
-    add_patches("*", path.join(os.scriptdir(), "patches", "fix-build-under-clang-msabi.patch"), "e90d3ac992e6b00aed529da53c37bca9a0fe77cd223ca0857848ccd66239f24a")
-    add_patches("*", path.join(os.scriptdir(), "patches", "disable-crt-secure-warnings.patch"), "fbc769c1e0472aeeb2b6e8fddf21c84980142f0ab3896d0369e974bca982a2f9")
+    add_versions("25.5.6", "64d5539708b0298f537f7b5ccf6a0890fd78419f")
 
     add_deps("cmake")
     add_deps("snappy")
